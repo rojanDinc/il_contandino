@@ -1,0 +1,29 @@
+# AGENTS.md
+
+## Project
+
+- Single-page static restaurant site built with Astro 7, Bulma 1.0, and vanilla JS in Astro `<script>` tags. There is no React, test suite, lint, or typecheck.
+- Use Yarn 1 (`yarn.lock`). Node is pinned to `24.11.1` in `.tool-versions`; Astro 7 requires `>=22.23.4`.
+- `src/pages/index.astro` is the only route; page sections live in `src/partials/`, reusable UI in `src/components/`.
+
+## Commands
+
+- `yarn dev` serves at `http://localhost:4321` with `--host`.
+- `yarn build` writes `dist/`; verify changes with this.
+- `yarn preview` serves the production build.
+- `yarn format` runs Prettier (Astro plugin, no semicolons).
+- `yarn deploy` builds and pushes `dist/` to the remote `main` branch via `gh-pages`. Only run it when explicitly asked.
+- Do not audit Lighthouse against `yarn dev`: Vite and the Astro dev toolbar dominate the results. Audit `yarn build && yarn preview` instead.
+
+## Non-obvious constraints
+
+- `src/styles/styles.scss` imports Bulma modularly. Only `base`, `card`, `navbar`, `title`, `content`, `image`, `columns`, `container`, `hero`, `footer`, and the light theme are present. Import the specific `bulma/sass/...` module before using another Bulma component; do not restore the full `bulma/sass` entry.
+- The site is intentionally light-only (`data-theme="light"`, `color-scheme: light`, only `themes/light` + `setup`). Do not re-add the full themes module or dark mode.
+- Only these Bulma helpers are defined locally: `has-text-centered`, `has-text-weight-bold`, `has-text-white`, `is-size-1/3/4`, `is-clipped`. Add explicit CSS for any other helper class.
+- Body copy uses the system sans stack configured through `$family-primary`. Satisfy is only for `.has-custom-font` / `.big-title`; do not set `body { font-family: Satisfy }`.
+- The hero navbar is controlled by the inline script in `Hero.astro`: `.is-transparent` stays on while the hero overlaps the navbar. Its solid white background uses `#hero-navbar:not(.is-transparent)`, and the burger color overrides are in `styles.scss`. Keep both sides in sync.
+- Card/menu images are the `.webp` derivatives in `public/`; JPEGs are kept as originals. Card images are real `<img loading="lazy">` elements inside Bulma's `.image.is-4by3` and rely on the `object-fit: cover` rule.
+- Menu links point to `/drinks.pdf` and `/food.pdf`; the pizza link was intentionally removed.
+- `src/partials/Header.astro` and `src/components/Form.astro` are currently unused. If the form is re-enabled, also import `bulma/sass/form` and `bulma/sass/elements/button`.
+- Canonical URL, meta description, and the font preload live in `BaseLayout.astro`. `site` is `https://ilcontadino.se`; the project is configured for root hosting with no `base`. If deployed to a subpath, set `base` and prefix public asset URLs.
+- `.astro/` and `dist/` are generated and ignored. `public/` is source and must stay tracked.
