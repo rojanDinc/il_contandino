@@ -2,12 +2,16 @@
 import "@fontsource/satisfy"
 import satisfyWoff2 from "@fontsource/satisfy/files/satisfy-latin-400-normal.woff2?url"
 import "../styles/styles.scss"
+import { assetUrl, withoutBase } from "../lib/asset-url.js"
 
 const { title = "Il Contadino – Restaurang i Hökarängen" } = Astro.props
 
 const description =
   "Restaurang il Contadino i Hökarängen – pizza, pasta, kött och dryck i en varm atmosfär. Se adress, telefon och våra menyer."
-const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url)
+const canonical = new URL(
+  withoutBase(Astro.url.pathname),
+  Astro.site ?? Astro.url,
+)
 ---
 
 <!doctype html>
@@ -25,7 +29,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url)
       type="font/woff2"
       crossorigin="anonymous"
     />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href={assetUrl("/favicon.ico")} />
     <title>{title}</title>
   </head>
   <body id="top">

@@ -1,8 +1,12 @@
+---
+import { assetUrl } from "../lib/asset-url.js"
+---
+
 <div class="columns">
   <div class="column">
     <div id="menu-picture" class="picture-rounded">
       <img
-        src="/drink_glasses_clash_full.webp"
+        src={assetUrl("/drink_glasses_clash_full.webp")}
         alt=""
         loading="lazy"
         decoding="async"
@@ -22,11 +26,16 @@
         class="p-5"
         target="_blank"
         rel="noopener noreferrer"
-        href="/drinks.pdf"
+        href={assetUrl("/drinks.pdf")}
       >
         Dryck
       </a>
-      <a class="p-5" target="_blank" rel="noopener noreferrer" href="/food.pdf">
+      <a
+        class="p-5"
+        target="_blank"
+        rel="noopener noreferrer"
+        href={assetUrl("/food.pdf")}
+      >
         Mat
       </a>
     </div>

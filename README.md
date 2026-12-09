@@ -17,16 +17,17 @@ All commands are run from the root of the project:
 | `yarn build`   | Build the production site to `./dist/`           |
 | `yarn preview` | Preview the production build locally             |
 | `yarn format`  | Format files with Prettier                       |
-| `yarn deploy`  | Build and publish `./dist/` to the `main` branch |
+| `yarn deploy`  | Build and publish `./dist/` to the `live` branch |
 
 ## Project structure
 
 ```text
 .
-├── public/          # Static assets served as-is (images, video, menus, favicon)
+├── public/          # Static assets served as-is (images, video, menus, favicon, CNAME)
 ├── src/
 │   ├── components/  # Reusable UI components (Card, Divider, ...)
 │   ├── layouts/     # Page shell (document head, global styles, font)
+│   ├── lib/         # Base-path helpers for public asset URLs
 │   ├── pages/       # File-based routes (index.astro)
 │   ├── partials/    # Page sections (Hero, FoodMenu, NavLinks, ...)
 │   └── styles/      # Global SCSS, including Bulma
@@ -51,10 +52,61 @@ Astro 7 requires Node.js `22.23.4` or newer. The version is pinned in
 
 ## Deployment
 
-`yarn deploy` builds the site and pushes `dist/` to the `main` branch with
-`gh-pages`.
+`yarn deploy` builds the site and pushes `dist/` to the `live` branch with
+`gh-pages`. GitHub Pages publishes that branch at the apex domain
+`https://ilcontadino.se/`, because `public/CNAME` contains `ilcontadino.se`.
 
-The site is configured for root hosting, so `base` is not set. If it is served
-from a subpath (for example a GitHub Pages project site at
-`https://<user>.github.io/il_contandino/`), enable `base` in `astro.config.mjs`
-and prefix public asset URLs with the same base.
+Two details keep that working:
+
+- `--nojekyll` on the deploy command is not optional. GitHub Pages runs Jekyll on
+  branch deployments, and Jekyll skips any directory whose name starts with an
+  underscore, so Astro's `_astro/` (all CSS and fonts) would 404 and the page
+  would render unstyled.
+- `public/CNAME` must stay in the repo. `gh-pages` replaces the whole branch on
+  every publish, so a `CNAME` file added by the GitHub UI would be deleted by the
+  next deploy and the custom domain lost.
+
+Because the domain is served from its root, `base` is `"/"` in
+`astro.config.mjs`. Astro prefixes the assets it generates on its own, but files
+in `public/` are copied verbatim, so their URLs go through `assetUrl()` from
+`src/lib/asset-url.js` (and `$asset-base` in `styles.scss`). That keeps the build
+correct if the site ever moves back to a subpath; a hardcoded `/foo.webp` would
+silently break in that case.
+
+`dist/` is built for the root, so a plain static server is enough to check it:
+
+```shell
+cd dist && python3 -m http.server
+# then open http://localhost:8000
+```
+
+### DNS for the apex domain
+
+An apex domain cannot use a `CNAME` record, because DNS does not allow a CNAME at
+a zone apex. Point `ilcontadino.se` at GitHub Pages with `A` records:
+
+```text
+ilcontadino.se.  A  185.199.108.153
+ilcontadino.se.  A  185.199.109.153
+ilcontadino.se.  A  185.199.110.153
+ilcontadino.se.  A  185.199.111.153
+```
+
+or a single `ALIAS`/`ANAME` record to `rojandinc.github.io` if the DNS provider
+supports it, plus optional `AAAA` records for IPv6. `ilcontadino.se` currently
+resolves to `185.189.49.214`, which serves the old Gatsby site, so those records
+have to be replaced rather than added to.
+
+For `www.ilcontadino.se`, a `CNAME` record pointing at `rojandinc.github.io` is
+correct; GitHub then redirects between the apex and `www` automatically.
+
+Order matters on cutover: GitHub Pages only claims the domain once `CNAME` is
+published, and until DNS resolves to GitHub the apex URL will not load, so expect
+a short outage. Enable **Enforce HTTPS** in the repository's Pages settings after
+the certificate has been issued.
+
+### Verifying the domain
+
+Verify `ilcontadino.se` in the account's Pages settings before cutover. It stops
+another GitHub account from registering the domain, which would make this site
+unreachable.

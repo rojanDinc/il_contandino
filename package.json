@@ -12,7 +12,7 @@
     "preview": "astro preview",
     "serve": "astro preview",
     "format": "prettier --write \"**/*.{astro,js,json,md,scss}\"",
-    "deploy": "astro build && gh-pages -d dist -b live"
+    "deploy": "astro build && gh-pages -d dist -b live --nojekyll"
   },
   "dependencies": {
     "@fontsource/satisfy": "^5.3.1",
