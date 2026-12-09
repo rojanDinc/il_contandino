@@ -5,6 +5,7 @@ import Card from "../components/Card.astro"
 import FoodMenu from "../partials/FoodMenu.astro"
 import Divider from "../components/Divider.astro"
 import ContactInfoLabel from "../components/ContactInfoLabel.astro"
+import { assetUrl } from "../lib/asset-url.js"
 ---
 
 <BaseLayout>
@@ -19,7 +20,7 @@ import ContactInfoLabel from "../components/ContactInfoLabel.astro"
       <div class="columns">
         <div class="column">
           <Card
-            imageSrc="/hanging_glasses_full.webp"
+            imageSrc={assetUrl("/hanging_glasses_full.webp")}
             imageAlt="Ett glas hänger över baren"
             title="Bar"
           >
@@ -31,7 +32,7 @@ import ContactInfoLabel from "../components/ContactInfoLabel.astro"
         </div>
         <div class="column">
           <Card
-            imageSrc="/pizza_olives_full.webp"
+            imageSrc={assetUrl("/pizza_olives_full.webp")}
             imageAlt="Pizza med oliver"
             title="Pizza"
           >
@@ -43,7 +44,7 @@ import ContactInfoLabel from "../components/ContactInfoLabel.astro"
         </div>
         <div class="column">
           <Card
-            imageSrc="/meat_pasta_full.webp"
+            imageSrc={assetUrl("/meat_pasta_full.webp")}
             imageAlt="Pastarätt med kött"
             title="Pasta"
           >
@@ -55,7 +56,7 @@ import ContactInfoLabel from "../components/ContactInfoLabel.astro"
         </div>
         <div class="column">
           <Card
-            imageSrc="/stake_dinner_full.webp"
+            imageSrc={assetUrl("/stake_dinner_full.webp")}
             imageAlt="Kötträtt med sallad och sås"
             title="Kött"
           >

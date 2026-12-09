@@ -1,5 +1,9 @@
 @charset "utf-8";
 
+// Prefix for files in `public/`. Astro injects the real base from
+// astro.config.mjs; this fallback keeps a standalone Sass compile working.
+$asset-base: "/" !default;
+
 @use "sass:string";
 @use "bulma/sass/utilities" with (
   // Bulma 1 defaults to Inter; keep the system stack the live site used.
@@ -156,7 +160,7 @@ html {
 }
 
 #about-picture {
-  background-image: url("/drink_glasses_clash_full.webp");
+  background-image: url("#{$asset-base}drink_glasses_clash_full.webp");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -165,12 +169,12 @@ html {
   height: 500px;
 
   @media (max-width: iv.$widescreen) {
-    background-image: url("/drink_glasses_clash_mid.webp");
+    background-image: url("#{$asset-base}drink_glasses_clash_mid.webp");
     height: 380px;
   }
 
   @media (max-width: iv.$tablet) {
-    background-image: url("/drink_glasses_clash_small.webp");
+    background-image: url("#{$asset-base}drink_glasses_clash_small.webp");
     height: 260px;
   }
 }
