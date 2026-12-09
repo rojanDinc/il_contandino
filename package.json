@@ -1,42 +1,32 @@
 {
-  "name": "gatsby-starter-hello-world",
+  "name": "il-contandino",
   "private": true,
-  "description": "A simplified bare-bones starter for Gatsby",
+  "description": "Restaurant website for Il Contadino, built with Astro",
   "version": "0.1.0",
   "license": "MIT",
+  "type": "module",
   "scripts": {
-    "build": "gatsby build",
-    "dev": "gatsby develop -H 0.0.0.0 -o",
-    "format": "prettier --write \"**/*.{js,jsx,json,md}\"",
-    "start": "npm run develop",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean",
-    "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\" && exit 1",
-    "deploy": "gatsby build && gh-pages -d public -b main"
+    "dev": "astro dev --host",
+    "start": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview",
+    "serve": "astro preview",
+    "format": "prettier --write \"**/*.{astro,js,json,md,scss}\"",
+    "deploy": "astro build && gh-pages -d dist -b main"
   },
   "dependencies": {
-    "@fontsource/satisfy": "^4.4.2",
-    "@fortawesome/fontawesome-svg-core": "^1.2.28",
-    "@fortawesome/free-solid-svg-icons": "^5.13.0",
-    "@fortawesome/react-fontawesome": "^0.1.9",
-    "bulma": "^0.8.2",
-    "gatsby": "^2.21.2",
-    "gatsby-plugin-sass": "^2.3.0",
-    "gatsby-plugin-smoothscroll": "^1.1.0",
-    "lozad": "^1.15.0",
-    "node-sass": "^4.14.0",
-    "react": "^16.12.0",
-    "react-dom": "^16.12.0"
+    "@fontsource/satisfy": "^5.3.1",
+    "astro": "^7.4.14",
+    "bulma": "^1.0.4",
+    "sass": "^1.108.2"
   },
   "devDependencies": {
-    "gh-pages": "^3.2.0",
-    "prettier": "2.0.5"
+    "gh-pages": "^6.3.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/gatsbyjs/gatsby-starter-hello-world"
-  },
-  "bugs": {
-    "url": "https://github.com/gatsbyjs/gatsby/issues"
+    "url": "https://github.com/rojanDinc/il_contandino"
   }
 }

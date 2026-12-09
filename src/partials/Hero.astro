@@ -1,0 +1,104 @@
+---
+import NavLinks from "./NavLinks.astro"
+---
+
+<section id="hero-section" class="hero is-fullheight">
+  <div class="hero-head">
+    <header id="hero-navbar" class="navbar is-fixed-top is-transparent">
+      <div class="container">
+        <div class="navbar-brand">
+          <a class="navbar-item" href="https://ilcontadino.se">
+            <h1 class="is-size-4 has-custom-font">Il contadino</h1>
+          </a>
+          <a
+            id="hero-burger"
+            role="button"
+            class="navbar-burger"
+            aria-label="menu"
+            aria-expanded="false"
+            data-target="navbarMenuHeroC"
+          >
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </a>
+        </div>
+        <div id="navbarMenuHeroC" class="navbar-menu">
+          <div class="navbar-end">
+            <NavLinks />
+          </div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <div class="hero-body is-clipped">
+    <div id="video-container">
+      <div id="video-overlay"></div>
+      <video
+        id="hero-video"
+        poster="/pizza-video-still.webp"
+        autoplay
+        loop
+        muted
+        playsinline
+      >
+        <source src="/pizza-video-min.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div id="title-container" class="container has-text-centered">
+      <h1 class="title is-size-1 has-text-white has-text-weight-bold big-title">
+        Il contadino
+      </h1>
+      <h2 class="subtitle has-text-white is-size-4">Restaurang i Hökarängen</h2>
+    </div>
+  </div>
+
+  <a href="#food-section" aria-label="Scrolla till mat">
+    <div class="arrow-down">
+      <svg
+        class="has-text-white"
+        style="width: 30px; height: 30px"
+        viewBox="0 0 448 512"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"></path>
+      </svg>
+    </div>
+  </a>
+</section>
+
+<script>
+  const hero = document.getElementById("hero-section")
+  const navbar = document.getElementById("hero-navbar")
+  const burger = document.getElementById("hero-burger")
+  const menu = document.getElementById("navbarMenuHeroC")
+
+  if (hero && navbar && burger && menu) {
+    let isOpen = false
+
+    const updateNavbar = () => {
+      // Keep the navbar transparent while it still overlaps the hero, and
+      // switch to the solid navbar once the hero's bottom edge passes it.
+      const heroBottom = hero.getBoundingClientRect().bottom
+      const navbarBottom = navbar.offsetHeight
+      const isOverHero = heroBottom > navbarBottom
+      navbar.classList.toggle("is-transparent", isOverHero && !isOpen)
+    }
+
+    burger.addEventListener("click", () => {
+      isOpen = !isOpen
+      burger.classList.toggle("is-active", isOpen)
+      menu.classList.toggle("is-active", isOpen)
+      burger.setAttribute("aria-expanded", String(isOpen))
+      updateNavbar()
+    })
+
+    window.addEventListener("scroll", updateNavbar, { passive: true })
+    window.addEventListener("resize", updateNavbar, { passive: true })
+    window.addEventListener("load", updateNavbar)
+    updateNavbar()
+  }
+</script>
