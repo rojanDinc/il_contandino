@@ -1,0 +1,34 @@
+---
+import "@fontsource/satisfy"
+import satisfyWoff2 from "@fontsource/satisfy/files/satisfy-latin-400-normal.woff2?url"
+import "../styles/styles.scss"
+
+const { title = "Il Contadino – Restaurang i Hökarängen" } = Astro.props
+
+const description =
+  "Restaurang il Contadino i Hökarängen – pizza, pasta, kött och dryck i en varm atmosfär. Se adress, telefon och våra menyer."
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url)
+---
+
+<!doctype html>
+<html lang="sv" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link
+      rel="preload"
+      href={satisfyWoff2}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{title}</title>
+  </head>
+  <body id="top">
+    <slot />
+  </body>
+</html>

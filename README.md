@@ -1,99 +1,60 @@
-<!-- AUTO-GENERATED-CONTENT:START (STARTER) -->
-<p align="center">
-  <a href="https://www.gatsbyjs.org">
-    <img alt="Gatsby" src="https://www.gatsbyjs.org/monogram.svg" width="60" />
-  </a>
-</p>
-<h1 align="center">
-  Gatsby's hello-world starter
-</h1>
+# Il Contadino
 
-Kick off your project with this hello-world boilerplate. This starter ships with the main Gatsby configuration files you might need to get up and running blazing fast with the blazing fast app generator for React.
+Website for the restaurant **Il Contadino** in Hökarängen, built with [Astro](https://astro.build).
 
-_Have another more specific idea? You may want to check out our vibrant collection of [official and community-created starters](https://www.gatsbyjs.org/docs/gatsby-starters/)._
+This is a single-page static site. The page is built from `.astro` components,
+with a small amount of interactivity (transparent navbar, burger menu, smooth
+scrolling) running as vanilla JavaScript.
 
-## 🚀 Quick start
+## Commands
 
-1.  **Create a Gatsby site.**
+All commands are run from the root of the project:
 
-    Use the Gatsby CLI to create a new site, specifying the hello-world starter.
+| Command        | Action                                           |
+| -------------- | ------------------------------------------------ |
+| `yarn install` | Install dependencies                             |
+| `yarn dev`     | Start the dev server at `http://localhost:4321`  |
+| `yarn build`   | Build the production site to `./dist/`           |
+| `yarn preview` | Preview the production build locally             |
+| `yarn format`  | Format files with Prettier                       |
+| `yarn deploy`  | Build and publish `./dist/` to the `main` branch |
 
-    ```shell
-    # create a new Gatsby site using the hello-world starter
-    gatsby new my-hello-world-starter https://github.com/gatsbyjs/gatsby-starter-hello-world
-    ```
+## Project structure
 
-1.  **Start developing.**
+```text
+.
+├── public/          # Static assets served as-is (images, video, menus, favicon)
+├── src/
+│   ├── components/  # Reusable UI components (Card, Divider, ...)
+│   ├── layouts/     # Page shell (document head, global styles, font)
+│   ├── pages/       # File-based routes (index.astro)
+│   ├── partials/    # Page sections (Hero, FoodMenu, NavLinks, ...)
+│   └── styles/      # Global SCSS, including Bulma
+└── astro.config.mjs
+```
 
-    Navigate into your new site’s directory and start it up.
+## Performance
 
-    ```shell
-    cd my-hello-world-starter/
-    gatsby develop
-    ```
+Astro's dev server includes Vite and the development toolbar, which add a lot
+of JavaScript and serve assets uncompressed. Audit the production build instead:
 
-1.  **Open the source code and start editing!**
+```shell
+yarn build
+yarn preview
+# then run Lighthouse against http://localhost:4321
+```
 
-    Your site is now running at `http://localhost:8000`!
+## Requirements
 
-    _Note: You'll also see a second link: _`http://localhost:8000/___graphql`_. This is a tool you can use to experiment with querying your data. Learn more about using this tool in the [Gatsby tutorial](https://www.gatsbyjs.org/tutorial/part-five/#introducing-graphiql)._
+Astro 7 requires Node.js `22.23.4` or newer. The version is pinned in
+`.tool-versions` for asdf users.
 
-    Open the `my-hello-world-starter` directory in your code editor of choice and edit `src/pages/index.js`. Save your changes and the browser will update in real time!
+## Deployment
 
-## 🧐 What's inside?
+`yarn deploy` builds the site and pushes `dist/` to the `main` branch with
+`gh-pages`.
 
-A quick look at the top-level files and directories you'll see in a Gatsby project.
-
-    .
-    ├── node_modules
-    ├── src
-    ├── .gitignore
-    ├── .prettierrc
-    ├── gatsby-browser.js
-    ├── gatsby-config.js
-    ├── gatsby-node.js
-    ├── gatsby-ssr.js
-    ├── LICENSE
-    ├── package-lock.json
-    ├── package.json
-    └── README.md
-
-1.  **`/node_modules`**: This directory contains all of the modules of code that your project depends on (npm packages) are automatically installed.
-
-2.  **`/src`**: This directory will contain all of the code related to what you will see on the front-end of your site (what you see in the browser) such as your site header or a page template. `src` is a convention for “source code”.
-
-3.  **`.gitignore`**: This file tells git which files it should not track / not maintain a version history for.
-
-4.  **`.prettierrc`**: This is a configuration file for [Prettier](https://prettier.io/). Prettier is a tool to help keep the formatting of your code consistent.
-
-5.  **`gatsby-browser.js`**: This file is where Gatsby expects to find any usage of the [Gatsby browser APIs](https://www.gatsbyjs.org/docs/browser-apis/) (if any). These allow customization/extension of default Gatsby settings affecting the browser.
-
-6.  **`gatsby-config.js`**: This is the main configuration file for a Gatsby site. This is where you can specify information about your site (metadata) like the site title and description, which Gatsby plugins you’d like to include, etc. (Check out the [config docs](https://www.gatsbyjs.org/docs/gatsby-config/) for more detail).
-
-7.  **`gatsby-node.js`**: This file is where Gatsby expects to find any usage of the [Gatsby Node APIs](https://www.gatsbyjs.org/docs/node-apis/) (if any). These allow customization/extension of default Gatsby settings affecting pieces of the site build process.
-
-8.  **`gatsby-ssr.js`**: This file is where Gatsby expects to find any usage of the [Gatsby server-side rendering APIs](https://www.gatsbyjs.org/docs/ssr-apis/) (if any). These allow customization of default Gatsby settings affecting server-side rendering.
-
-9.  **`LICENSE`**: Gatsby is licensed under the MIT license.
-
-10. **`package-lock.json`** (See `package.json` below, first). This is an automatically generated file based on the exact versions of your npm dependencies that were installed for your project. **(You won’t change this file directly).**
-
-11. **`package.json`**: A manifest file for Node.js projects, which includes things like metadata (the project’s name, author, etc). This manifest is how npm knows which packages to install for your project.
-
-12. **`README.md`**: A text file containing useful reference information about your project.
-
-## 🎓 Learning Gatsby
-
-Looking for more guidance? Full documentation for Gatsby lives [on the website](https://www.gatsbyjs.org/). Here are some places to start:
-
-- **For most developers, we recommend starting with our [in-depth tutorial for creating a site with Gatsby](https://www.gatsbyjs.org/tutorial/).** It starts with zero assumptions about your level of ability and walks through every step of the process.
-
-- **To dive straight into code samples, head [to our documentation](https://www.gatsbyjs.org/docs/).** In particular, check out the _Guides_, _API Reference_, and _Advanced Tutorials_ sections in the sidebar.
-
-## 💫 Deploy
-
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/gatsbyjs/gatsby-starter-hello-world)
-
-[![Deploy with ZEIT Now](https://zeit.co/button)](https://zeit.co/import/project?template=https://github.com/gatsbyjs/gatsby-starter-hello-world)
-
-<!-- AUTO-GENERATED-CONTENT:END -->
+The site is configured for root hosting, so `base` is not set. If it is served
+from a subpath (for example a GitHub Pages project site at
+`https://<user>.github.io/il_contandino/`), enable `base` in `astro.config.mjs`
+and prefix public asset URLs with the same base.

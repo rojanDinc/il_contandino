@@ -1,0 +1,301 @@
+@charset "utf-8";
+
+@use "sass:string";
+@use "bulma/sass/utilities" with (
+  // Bulma 1 defaults to Inter; keep the system stack the live site used.
+  $family-primary: (
+    BlinkMacSystemFont,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Fira Sans",
+    "Droid Sans",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif,
+  )
+);
+@use "bulma/sass/themes/light";
+@use "bulma/sass/themes/setup";
+@use "bulma/sass/base";
+@use "bulma/sass/elements/title";
+@use "bulma/sass/elements/content";
+@use "bulma/sass/elements/image";
+@use "bulma/sass/components/card";
+@use "bulma/sass/components/navbar";
+@use "bulma/sass/grid/columns";
+@use "bulma/sass/layout/container";
+@use "bulma/sass/layout/hero";
+@use "bulma/sass/layout/footer";
+@use "bulma/sass/utilities/initial-variables" as iv;
+
+// The site is intentionally light-only. Emit just the light theme rather than
+// Bulma's full themes module (which also includes the dark theme and a
+// prefers-color-scheme media query).
+:root {
+  @include light.light-theme;
+  @include setup.setup-theme;
+}
+
+// Only the handful of Bulma helper classes this site uses. Importing Bulma's
+// full helpers modules generated hundreds of unused classes.
+.has-text-centered {
+  text-align: center !important;
+}
+
+.has-text-weight-bold {
+  font-weight: var(--bulma-weight-bold) !important;
+}
+
+.has-text-white {
+  color: hsl(
+    var(--bulma-white-h),
+    var(--bulma-white-s),
+    var(--bulma-white-l)
+  ) !important;
+}
+
+.is-size-1 {
+  font-size: var(--bulma-size-1) !important;
+}
+
+.is-size-3 {
+  font-size: var(--bulma-size-3) !important;
+}
+
+.is-size-4 {
+  font-size: var(--bulma-size-4) !important;
+}
+
+.is-clipped {
+  overflow: hidden !important;
+}
+
+$title_underline_color: #d31515;
+
+$spaceamounts: (
+  0,
+  5,
+  10,
+  15,
+  20,
+  25,
+  30,
+  35,
+  40,
+  45,
+  50,
+  75,
+  100
+); // Adjust this to include the pixel amounts you need.
+$sides: (top, bottom, left, right); // Leave this variable alone
+@each $space in $spaceamounts {
+  @each $side in $sides {
+    .m#{string.slice($side, 1, 1)}-#{$space} {
+      margin-#{$side}: #{$space}px !important;
+    }
+    .p#{string.slice($side, 1, 1)}-#{$space} {
+      padding-#{$side}: #{$space}px !important;
+    }
+  }
+}
+
+@each $space in $spaceamounts {
+  .m-#{$space} {
+    margin: #{$space}px !important;
+  }
+  .p-#{$space} {
+    padding: #{$space}px !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+.hero-body::before {
+  background-color: rgba(0, 0, 0, 0.4);
+  content: "";
+  display: inline-block;
+  height: 100%;
+  position: absolute;
+  width: 100%;
+  left: 0;
+  top: 0;
+}
+
+.hero-body {
+  position: relative;
+}
+
+#menu-picture {
+  position: relative;
+  overflow: hidden;
+  min-height: 260px;
+  height: 500px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: iv.$widescreen) {
+    height: 380px;
+  }
+
+  @media (max-width: iv.$tablet) {
+    height: 260px;
+  }
+}
+
+#about-picture {
+  background-image: url("/drink_glasses_clash_full.webp");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  position: relative;
+  min-height: 260px;
+  height: 500px;
+
+  @media (max-width: iv.$widescreen) {
+    background-image: url("/drink_glasses_clash_mid.webp");
+    height: 380px;
+  }
+
+  @media (max-width: iv.$tablet) {
+    background-image: url("/drink_glasses_clash_small.webp");
+    height: 260px;
+  }
+}
+
+header {
+  z-index: 1005 !important;
+}
+
+.navbar.is-transparent {
+  background-color: transparent;
+
+  .navbar-item {
+    color: #fff;
+  }
+
+  .navbar-burger span {
+    background-color: #fff;
+  }
+}
+
+// Once the hero has been passed, make the navbar background explicitly white
+// instead of relying on Bulma's scheme-main variable.
+#hero-navbar:not(.is-transparent) {
+  background-color: #fff;
+}
+
+// Bulma colors the burger icon with the link color (blue) by default. Match
+// the navbar title instead.
+#hero-navbar:not(.is-transparent) .navbar-burger {
+  color: var(--bulma-navbar-item-color);
+}
+
+// Bulma's burger hover/active backgrounds are tinted with the link color.
+// Use the neutral gray tint instead.
+.navbar-burger:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.navbar-burger:active {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.arrow-down {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 50px;
+  text-align: center;
+  z-index: 1002;
+}
+
+.divider {
+  padding: 20px !important;
+}
+
+.contact-info-label {
+  font-weight: bold;
+}
+
+footer {
+  background-color: #ffffff !important;
+}
+
+.columns {
+  margin: 0 auto !important;
+}
+.picture-rounded {
+  border-radius: 6px;
+}
+
+.reverse-column {
+  @media (max-width: iv.$tablet) {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+}
+
+.top-side-rounded {
+  border-radius: 6px 6px 0 0;
+}
+
+.card-image {
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.has-custom-font {
+  font-family: "Satisfy";
+}
+
+.big-title {
+  font-family: "Satisfy";
+}
+
+#video-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+#hero-video {
+  width: 100%;
+  @media screen and (max-width: 1024px) {
+    transform: scale(3.8);
+  }
+  @media screen and (max-width: 576px) {
+    transform: scale(6.8);
+  }
+}
+
+#video-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 1;
+}
+
+#title-container {
+  z-index: 1002;
+}

@@ -1,0 +1,17 @@
+---
+const { imageSrc, imageAlt = "", title } = Astro.props
+---
+
+<div class="card">
+  {imageSrc !== undefined && (
+    <div class="card-image image is-4by3 top-side-rounded">
+      <img src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" />
+    </div>
+  )}
+  <div class="card-content">
+    <h4 class="is-size-4">{title}</h4>
+    <div class="content">
+      <slot />
+    </div>
+  </div>
+</div>
