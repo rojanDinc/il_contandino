@@ -10,6 +10,7 @@
 
 - `yarn dev` serves at `http://localhost:4321` with `--host`.
 - `yarn build` writes `dist/`; verify changes with this. `dist/` is built for the domain root, so `cd dist && python3 -m http.server` works for a quick check.
+- `.github/workflows/build.yml` runs `yarn install --frozen-lockfile` and `yarn build` on every PR to `master`. It should be a required status check, so a red build blocks merging.
 - `yarn preview` serves the production build at `http://localhost:4321/`, matching the deployed site.
 - `yarn format` runs Prettier (Astro plugin, no semicolons).
 - `yarn deploy` builds and pushes `dist/` to the remote `live` branch via `gh-pages`, for a local publish without a merge. Its `--nojekyll` flag is required: GitHub Pages runs Jekyll on branch deployments, and Jekyll silently drops directories whose names start with `_` (i.e. Astro's `_astro/`), which leaves the page with no CSS.

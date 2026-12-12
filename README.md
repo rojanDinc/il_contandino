@@ -20,7 +20,8 @@ All commands are run from the root of the project:
 | `yarn deploy`  | Build and publish `./dist/` to the `live` branch |
 
 Merging into `master` deploys automatically via GitHub Actions; `yarn deploy` is
-only needed for a local, out-of-band publish.
+only needed for a local, out-of-band publish. Pull requests run the same build
+(`Build` workflow) so a broken change fails before it can be merged.
 
 ## Project structure
 
