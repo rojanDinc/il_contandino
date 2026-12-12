@@ -19,6 +19,9 @@ All commands are run from the root of the project:
 | `yarn format`  | Format files with Prettier                       |
 | `yarn deploy`  | Build and publish `./dist/` to the `live` branch |
 
+Merging into `master` deploys automatically via GitHub Actions; `yarn deploy` is
+only needed for a local, out-of-band publish.
+
 ## Project structure
 
 ```text
@@ -47,22 +50,28 @@ yarn preview
 
 ## Requirements
 
-Astro 7 requires Node.js `22.23.4` or newer. The version is pinned in
-`.tool-versions` for asdf users.
+`package.json` declares `engines.node` as `>=22.23.4` (the minimum Astro 7
+supports). CI builds with Node.js 24.
 
 ## Deployment
 
-`yarn deploy` builds the site and pushes `dist/` to the `live` branch with
-`gh-pages`. GitHub Pages publishes that branch at the apex domain
+Every push to `master` builds the site and publishes `dist/` to the `live`
+branch through the `Deploy` workflow
+(`.github/workflows/deploy.yml`); it can also be started manually from the
+Actions tab. `yarn deploy` does the same from your machine with `gh-pages`, for
+when you need to publish without a merge.
+
+GitHub Pages publishes the `live` branch at the apex domain
 `https://ilcontadino.se/`, because `public/CNAME` contains `ilcontadino.se`.
 
 Two details keep that working:
 
-- `--nojekyll` on the deploy command is not optional. GitHub Pages runs Jekyll on
-  branch deployments, and Jekyll skips any directory whose name starts with an
-  underscore, so Astro's `_astro/` (all CSS and fonts) would 404 and the page
-  would render unstyled.
-- `public/CNAME` must stay in the repo. `gh-pages` replaces the whole branch on
+- Jekyll must stay off. GitHub Pages runs Jekyll on branch deployments, and
+  Jekyll skips any directory whose name starts with an underscore, so Astro's
+  `_astro/` (all CSS and fonts) would 404 and the page would render unstyled.
+  The workflow's deploy action writes `.nojekyll` by itself; the local script
+  passes `--nojekyll` explicitly.
+- `public/CNAME` must stay in the repo. Both deploys replace the whole branch on
   every publish, so a `CNAME` file added by the GitHub UI would be deleted by the
   next deploy and the custom domain lost.
 

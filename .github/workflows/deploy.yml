@@ -1,0 +1,42 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+# Allow the workflow to push the built site to the `live` branch.
+permissions:
+  contents: write
+
+# Deploys are serialized: never cancel one half-way through a publish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: yarn
+
+      - run: yarn install --frozen-lockfile
+
+      - run: yarn build
+
+      # Publishes dist/ to the same `live` branch `yarn deploy` uses, so GitHub
+      # Pages keeps serving the apex domain. The action adds `.nojekyll` on its
+      # own (unlike plain branch deploys, where Jekyll would drop `_astro/`),
+      # and `public/CNAME` ships inside `dist/`.
+      - name: Publish to the live branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: live
+          publish_dir: ./dist
